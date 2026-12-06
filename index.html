@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Winnosoft — We build software.</title>
+  <meta name="description" content="Winnosoft. We build software.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000'/><text x='16' y='22.5' font-family='Helvetica,Arial' font-weight='600' font-size='17' fill='%23fff' text-anchor='middle'>W</text></svg>">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #000;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Full-screen panels */
+    .panel {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 24px;
+      position: relative;
+    }
+
+    .eyebrow { font-size: clamp(15px, 1.6vw, 21px); color: #86868b; font-weight: 500; margin-bottom: 18px; letter-spacing: .01em; }
+
+    h1, h2 { font-weight: 700; letter-spacing: -0.045em; line-height: 1.02; }
+    h1 { font-size: clamp(56px, 11vw, 150px); }
+    h2 { font-size: clamp(48px, 9vw, 128px); }
+
+    .glow {
+      background: linear-gradient(100deg, #f5f5f7 0%, #a1a1a6 30%, #f5f5f7 55%, #8e8e93 80%, #f5f5f7 100%);
+      background-size: 250% 100%;
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: sheen 9s ease-in-out infinite;
+    }
+    .glow, .color { padding-bottom: .12em; }
+    @keyframes sheen { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+
+    .color {
+      background: linear-gradient(90deg, #5e9bff, #a77bff 45%, #ff7ab8 75%, #ffb36b);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    .sub { margin-top: 28px; font-size: clamp(19px, 2.2vw, 28px); color: #86868b; font-weight: 500; letter-spacing: -0.01em; max-width: 720px; line-height: 1.35; }
+    .sub strong { color: #f5f5f7; font-weight: 600; }
+
+    /* Hero halo */
+    .hero::before {
+      content: ""; position: absolute; left: 50%; top: 58%;
+      width: min(900px, 120vw); aspect-ratio: 1; transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(94,155,255,.18), rgba(167,123,255,.08) 55%, transparent 75%);
+      filter: blur(20px); pointer-events: none;
+    }
+    .hero > *:not(.next) { position: relative; }
+
+    /* Next-section button */
+    .next {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      width: 52px; height: 52px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+      color: #d2d2d7; cursor: pointer;
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      transition: background .25s, border-color .25s, color .25s;
+      animation: bob 2.6s ease-in-out infinite;
+    }
+    .next:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.3); color: #fff; }
+    .next:focus-visible { outline: 2px solid #2997ff; outline-offset: 4px; }
+    .next svg { width: 20px; height: 20px; }
+    @keyframes bob { 0%,100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 6px); } }
+
+    /* Three words */
+    .trio { display: flex; flex-direction: column; gap: 8px; }
+    .trio h2 { font-size: clamp(52px, 10vw, 140px); }
+    .trio h2:nth-child(2) { color: #86868b; }
+    .trio h2:nth-child(3) { color: #48484a; }
+
+    /* Closing */
+    .cta {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 44px;
+      font-size: clamp(18px, 2vw, 22px); color: #2997ff; font-weight: 500;
+    }
+    .cta:hover { text-decoration: underline; }
+    .cta span { transition: transform .25s; }
+    .cta:hover span { transform: translateX(4px); }
+
+    footer {
+      border-top: 1px solid #1d1d1f; padding: 28px 24px; text-align: center;
+      font-size: 12px; color: #6e6e73; letter-spacing: .01em;
+    }
+
+    /* Reveal on scroll (only when JS is on) */
+    .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1.2s cubic-bezier(.2,.7,.2,1), transform 1.2s cubic-bezier(.2,.7,.2,1); }
+    .js .reveal.in { opacity: 1; transform: none; }
+    .js .reveal.d1 { transition-delay: .15s; }
+    .js .reveal.d2 { transition-delay: .3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .glow, .next { animation: none; }
+      .js .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <main>
+    <section class="panel hero">
+      <h1 class="glow reveal d1">We build software.</h1>
+      <p class="sub reveal d2">That's it. That's everything.</p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow reveal">What can we build?</p>
+      <h2 class="color reveal d1">Anything.</h2>
+      <p class="sub reveal d2">If it can be imagined, it can be written in code.<br><strong>And we write it.</strong></p>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow reveal">More than code.</p>
+      <h2 class="glow reveal d1">From idea<br>to company.</h2>
+      <p class="sub reveal d2">We don't just build the product. We help shape the idea, launch it, and grow the business around it.<br><strong>Founders bring the vision. We bring everything else.</strong></p>
+    </section>
+
+    <section class="panel">
+      <div class="trio">
+        <h2 class="reveal">Simple.</h2>
+        <h2 class="reveal d1">Beautiful.</h2>
+        <h2 class="reveal d2">Built to last.</h2>
+      </div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow reveal">Your idea. Our craft.</p>
+      <h2 class="glow reveal d1">Let's build<br>what's next.</h2>
+      <a class="cta reveal d2" href="mailto:hello@winnosoft.com">hello@winnosoft.com <span>›</span></a>
+    </section>
+  </main>
+
+  <footer>© <span id="y">2026</span></footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const els = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.2 });
+      els.forEach(el => io.observe(el));
+    } else {
+      els.forEach(el => el.classList.add('in'));
+    }
+    const panels = [...document.querySelectorAll('.panel')];
+    panels.slice(0, -1).forEach((p, i) => {
+      const b = document.createElement('button');
+      b.className = 'next';
+      b.setAttribute('aria-label', 'Next section');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+      b.addEventListener('click', () => panels[i + 1].scrollIntoView({ behavior: 'smooth' }));
+      p.appendChild(b);
+    });
+  </script></body>
+</html>
